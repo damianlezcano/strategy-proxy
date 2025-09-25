@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strategy-proxy — página simple</title>
+<style>
+  /* Estética clara y retro (80/90s) sin JS */
+  :root{
+    --paper:#fbf7ef;
+    --ink:#2b2b2b;
+    --accent:#2a6f97;
+    --frame:#c7c0b2;
+    --card:#ffffff;
+    --muted:#5a5a5a;
+  }
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family: "Times New Roman", Georgia, serif;line-height:1.5}
+  .wrap{max-width:980px;margin:28px auto;padding:0 16px}
+  header{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+  .mark{
+    width:72px;height:72px;border:2px solid var(--frame);
+    background: repeating-linear-gradient(135deg,#fff 0 6px,#f2ecdd 6px 12px);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent);font-weight:bold;font-family: "Courier New", monospace;
+  }
+  h1{font-size:26px;margin:0;color:#1f3f5b}
+  p.lead{margin:6px 0 0;color:var(--muted)}
+
+  /* Galería arriba; cada imagen enlaza a sí misma */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:8px 0 20px}
+  .gallery a{display:block;border:1px solid var(--frame);background:var(--card);padding:8px;text-decoration:none}
+  .gallery img{display:block;width:100%;height:auto}
+  .gallery figcaption{margin-top:6px;font-size:13px;color:#6b6b6b}
+
+  .card{border:1px solid var(--frame);background:var(--card);padding:14px;margin-bottom:16px}
+  .card h2,.card h3{margin:0 0 8px}
+  .card h2{font-size:18px;color:#264653}
+  .card h3{font-size:16px;color:#264653}
+  .card ul{margin:6px 0 0 18px}
+  a{color:var(--accent)}
+
+  pre.cmd{background:#f5efe0;border:1px dashed #cbbfa8;color:#1f3f5b;padding:10px;overflow:auto;font-size:14px}
+
+  footer{margin:10px 0 28px;color:#746f61;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>strategy-proxy</h1>
+        <p class="lead">Proxy HTTP/HTTPS con MITM selectivo y soporte de plugins.</p>
+      </div>
+    </header>
+
+    <!-- Imágenes (arriba). Cada imagen abre el archivo a tamaño completo -->
+    <section class="gallery" aria-label="Capturas">
+      <figure>
+        <a href="plugin-admin-list.png" target="_blank" rel="noopener">
+          <img src="plugin-admin-list.png" alt="Plugin admin-list">
+        </a>
+        <figcaption>Plugin: admin-list</figcaption>
+      </figure>
+      <figure>
+        <a href="plugin-google-redirect-to-ddg-lite.png" target="_blank" rel="noopener">
+          <img src="plugin-google-redirect-to-ddg-lite.png" alt="Plugin google redirect to ddg lite">
+        </a>
+        <figcaption>Plugin: google-redirect-to-ddg-lite</figcaption>
+      </figure>
+      <figure>
+        <a href="plugin-yt-mitm.png" target="_blank" rel="noopener">
+          <img src="plugin-yt-mitm.png" alt="Plugin yt-mitm">
+        </a>
+        <figcaption>Plugin: yt-mitm</figcaption>
+      </figure>
+      <figure>
+        <a href="proxy-opera12-compatibility.png" target="_blank" rel="noopener">
+          <img src="proxy-opera12-compatibility.png" alt="Proxy compatibilidad Opera 12">
+        </a>
+        <figcaption>Compatibilidad Navegadores descontinuados</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-label="Descripción breve">
+      <h2>¿Qué es?</h2>
+      <p><strong>strategy-proxy</strong> es un forward proxy con:</p>
+      <ul>
+        <li>Passthrough (túnel TLS sin inspección).</li>
+        <li>MITM selectivo sólo para hosts permitidos.</li>
+        <li>Plugins dinámicos en <code>./plugins</code> para inspeccionar o responder requests.</li>
+      </ul>
+      <p>Incluye: <em>admin-list</em>, <em>google-redirect-to-ddg-lite</em> y <em>yt-mitm</em>.</p>
+    </section>
+
+    <!-- Contenido restituido de la versión anterior -->
+    <section class="card" aria-label="Uso rápido">
+      <h3>Uso rápido</h3>
+      <p>Compilar y ejecutar (ejemplo passthrough):</p>
+      <pre class="cmd">make
+./forward_proxy_mitm 127.0.0.1 3128</pre>
+
+      <p>Ejecutar con MITM usando script de generación de certificados:</p>
+      <pre class="cmd">./forward_proxy_mitm 127.0.0.1 3128 \
+  --leaf-dir "$HOME/.local/share/mitm/leafs" \
+  --gen-site-cert "$HOME/.local/share/mitm/gen-site-cert.sh" \
+  --mitm-hosts "youtube.com,google.com"</pre>
+    </section>
+
+    <section class="card" aria-label="Nota importante">
+      <h3>Nota importante</h3>
+      <p>Si usás MITM, necesitás confiar la CA (sólo para pruebas locales). No uses MITM en entornos no controlados sin consentimiento.</p>
+    </section>
+
+    <footer>
+      <!-- Se eliminó la línea solicitada del diseño/Pages. Podés dejar vacío o agregar otros créditos. -->
+    </footer>
+  </div>
+</body>
+</html>
