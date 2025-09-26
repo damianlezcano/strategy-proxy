@@ -59,7 +59,7 @@ public:
       html += "<tr><td>" + std::to_string(i+1) + "</td><td>" + rows[i].name + "</td><td>" + rows[i].file + "</td><td>" + rows[i].hint + "</td></tr>";
     }
     html += "</table>";
-    html += "<p>Servido por el plugin <b>admin-list</b>. Coloc&aacute; los nuevos plugins en <code>plugins/</code> y reinici&aacute; o activ&aacute; hot-reload si lo implementaste.</p>";
+    html += "<p>Servido por el plugin <b>admin-list</b>. Coloc&aacute; los nuevos plugins en <code>plugins/</code> y reiniciar</p>";
     html += "</body></html>";
 
     http::response<http::string_body> res{http::status::ok, 11};

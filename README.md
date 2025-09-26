@@ -210,3 +210,58 @@ make run
 # Limpiar
 make clean
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+mkdir -p plugin
+
+# libyt_mitm
+g++ -std=c++20 -O2 -fPIC -shared -Iinclude \
+  plugins/yt_mitm/yt_mitm.cpp \
+  -o plugins/libyt_mitm.so \
+  -lssl -lcrypto -lboost_system -pthread
+
+
+# libadmin_list
+g++ -std=c++20 -O2 -fPIC -shared -Iinclude \
+  plugins/admin_list/admin_list.cpp \
+  -o plugins/libadmin_list.so \
+  -lboost_system -pthread
+
+# google_search
+g++ -std=c++20 -O2 -fPIC -shared -Iinclude \
+  plugins/google_search/google_search.cpp \
+  -o plugins/libgoogle_search.so
+
+chmod +x plugins/google_search/google_fetch.py
+
+# infobae_execpy
+
+g++ -std=c++20 -O2 -fPIC -Iinclude \
+  -shared plugins/infobae_execpy/infobae_execpy.cpp \
+  -o plugins/libinfobae_execpy.so \
+  -lssl -lcrypto -lboost_system -pthread -lz
+
+
+# main
+
+g++ -std=c++20 -O2 -Iinclude \
+  src/ProcessorManager.cpp src/forward_proxy_mitm.cpp \
+  -o forward_proxy_mitm \
+  -lssl -lcrypto -lboost_system -lpthread -ldl
+
+
+make plugin/libyt_mitm.so
+make plugin/libadmin_list.so  
+
+
+./forward_proxy_mitm 127.0.0.1 3128 "$HOME/.local/share/mitm/leafs" "$HOME/.local/share/mitm/gen-site-cert.sh"

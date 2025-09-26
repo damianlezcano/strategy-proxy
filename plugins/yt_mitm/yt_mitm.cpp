@@ -263,7 +263,7 @@ static std::string render_youtube_list_html(const std::vector<VideoItem>& vids,c
   h+="<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>YouTube (MITM)</title>";
   h+="<style>body{font-family:Arial,Helvetica,sans-serif;background:#f1e7d3} img{display:block} .row{margin:10px 0} .meta{color:#555;font-size:90%} .badge{background:#ff004f;color:#fff;border-radius:4px;padding:2px 6px;font-size:80%;margin-left:6px}</style>";
   h+="</head><body>";
-  h+="<h1>YouTube (MITM)</h1>";
+  h+="<h1>YouTube</h1>";
   h+="<form action=\"/\" method=\"GET\">Buscar: <input type=\"text\" name=\"ytmitm_q\" value=\""+html_escape(q)+"\"> <input type=\"submit\" value=\"Ir\"></form>";
 
   if(vids.empty()){
